@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openocr"
+dynamic = ["version"]
+description = "OpenOCR: Pure PyTorch OCR library (PP-OCRv5 Rec port, inference, benchmark & finetune)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.dynamic]
+version = { attr = "openocr.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["openocr", "openocr.*"]

@@ -233,7 +233,10 @@ def _bench_single_torch_variant(
             ad = float(diff.mean())
             max_diffs.append(md)
             mean_diffs.append(ad)
-            p_text = paddle_preds_by_name.get(p.name, {}).get("text", "")
+            if p.name in paddle_preds_by_name:
+                p_text = paddle_preds_by_name[p.name]["text"]
+            else:
+                p_text = rec.decoder(ref)[0][0]
             matched = text == p_text
             if matched:
                 exact_matches += 1
